@@ -1,15 +1,17 @@
 firstNum = int(input("Enter the first number :"))
-secondNum =int(input("Enter the second number :"))
+secondNum = int(input("Enter the secoond number :"))
 thirdNum = int(input("Enter the third number :"))
 
-if(firstNum > secondNum):
-    print("Second number is greater than first Number :",firstNum)
+if(firstNum > secondNum) and (firstNum > thirdNum):
+    print("first number is greater.",firstNum)
 
-elif(secondNum > thirdNum):
-    print("Third number is greater than second number :", thirdNum)
+elif(secondNum > thirdNum) and (secondNum > firstNum):
+    print("second number is greater.",secondNum)
 
-elif(thirdNum > firstNum):
-    print("First number is greater than third number :", firstNum)        
+elif(thirdNum > firstNum) and (thirdNum > secondNum):
+    print("THird number is greater.",thirdNum)
 
 else:
-    print("The number is equal")    
+    print("the number is equal")
+
+      
