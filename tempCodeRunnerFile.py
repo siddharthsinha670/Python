@@ -1,4 +1,3 @@
-num = int(input("Enter the number:"))
-
-for i in range(1 ,11):
-    print(num , "x" , i, "=",num * i)
+x = int(1)   # x will be 1
+# y = int(2.8) # y will be 2
+# z = int("3") # z will be 3
