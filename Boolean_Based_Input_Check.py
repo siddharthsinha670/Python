@@ -6,4 +6,4 @@ name_boolean = bool(name)
 name_boolean1 = type(name)
 
 print(name_boolean)
-print(name_boolean1)
+print(name_boolean1) 
