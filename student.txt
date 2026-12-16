@@ -1,2 +1,4 @@
-
- Course : BCA
+Name : Siddharth Sinha
+ sem : 5th
+ city : Muzaffarpur
+ Programming language : python
