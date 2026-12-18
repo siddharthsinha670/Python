@@ -2,3 +2,10 @@
 
 file = open("student.txt","r")
 
+mode = file.mode
+print(mode)
+
+name = file.name
+print(name)
+
+file.close()
