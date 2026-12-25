@@ -1,1 +1,0 @@
-[{"name": "chai aur code", "time": "50 min"}, {"name": "chai aur python", "time": "50 min"}]
