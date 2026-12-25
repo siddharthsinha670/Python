@@ -1,14 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expence Traker</title>
-</head>
-
-<body>
-
-</body>
-
-</html>
+[
+    {
+        "type": "income",
+        "amount": 5000
+    },
+    {
+        "type": "expense",
+        "amount": 3000
+    }
+]

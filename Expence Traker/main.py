@@ -1,41 +1,95 @@
-def add_income(balance):
+import json
+
+
+def load_data():
+    try:
+        with open("transaction.json", "r") as file:
+            data = json.load(file)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save_data_helper(transactions):
+    with open("transaction.json", "w") as file:
+        json.dump(transactions, file, indent=4)
+
+
+def calculate_totals(transactions):
+    income = sum(item["amount"] for item in transactions if item["type"] == "income")
+    expense = sum(item["amount"] for item in transactions if item["type"] == "expense")
+    return income, expense
+
+
+def add_income(transactions):
     try:
         amount = int(input("Enter the amount: "))
         if amount <= 0:
             print("Amount must be greater than 0")
-            return balance
-        balance += amount
-        print("The amount is successfully added.......")
-        return balance
+            return transactions
+        transactions.append({"type": "income", "amount": amount})
+        save_data_helper(transactions)
+        income, expense = calculate_totals(transactions)
+        print("The amount is successfully added! Current balance:", income - expense)
+        return transactions
     except ValueError:
         print("You have entered an invalid input !")
-        return balance
+        return transactions
 
-def add_expense(balance):
+
+def add_expense(transactions):
     try:
         amount = int(input("Enter the amount of the expense: "))
-        if amount < 0:
-            print("You have entered the invalid input !")
-        else:
-            balance += amount
-            print("The expenses has been added to your account.")
+        if amount <= 0:
+            print("You have entered an invalid input !")
+            return transactions
+        transactions.append({"type": "expense", "amount": amount})
+        save_data_helper(transactions)
+        income, expense = calculate_totals(transactions)
+        print("The expense has been added! Latest balance:", income - expense)
+        return transactions
     except ValueError:
         print("You have entered an invalid input !")
-                    
-def view_transaction(balance):
-    pass
-def Total_income(balance):
-    pass
-def total_expence(balance):
-    pass
-def current_balance(balance):
-    pass
-def category_summary(balance):
-    pass
-def delete_transaction(balance):
+        return transactions
+
+
+def view_transaction(transactions):
+    if not transactions:
+        print("No transactions found!")
+        return transactions
+    for i, item in enumerate(transactions, start=1):
+        print(f"{i}. {item['type'].title()}: {item['amount']}")
+    return transactions
+
+
+def Total_income(transactions):
+    income, _ = calculate_totals(transactions)
+    print("Total income:", income)
+    return transactions
+
+
+def total_expence(transactions):
+    _, expense = calculate_totals(transactions)
+    print("Total expense:", expense)
+    return transactions
+
+
+def current_balance(transactions):
+    income, expense = calculate_totals(transactions)
+    print("Current balance:", income - expense)
+    return transactions
+
+
+def category_summary(transactions):
     pass
 
-def main(balance=0):
+
+def delete_transaction(transactions):
+    pass
+
+
+def main():
+    transactions = load_data()
     try:
         accNumber = int(input("Enter the account number: "))
         print("The account number is:", accNumber)
@@ -59,25 +113,26 @@ def main(balance=0):
 
         match choice:
             case "1":
-                balance = add_income(balance)
+                transactions = add_income(transactions)
             case "2":
-                add_expense(balance)
+                transactions = add_expense(transactions)
             case "3":
-                view_transaction(balance)
+                transactions = view_transaction(transactions)
             case "4":
-                Total_income(balance)
+                transactions = Total_income(transactions)
             case "5":
-                total_expence(balance)
+                transactions = total_expence(transactions)
             case "6":
-                current_balance(balance)
+                transactions = current_balance(transactions)
             case "7":
-                category_summary(balance)
+                transactions = category_summary(transactions)
             case "8":
-                delete_transaction(balance)
+                transactions = delete_transaction(transactions)
             case "9":
                 break
             case _:
                 print("Invalid input")
+
 
 if __name__ == "__main__":
     main()
